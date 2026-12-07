@@ -1,0 +1,21 @@
+# Build
+.build/
+dist/*.pdb
+desktop/bin/
+desktop/obj/
+
+# Éditeurs
+.vs/
+.vscode/
+*.user
+*.suo
+*.swp
+
+# Système
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Tests locaux
+node_modules/
+test-results/
