@@ -3,7 +3,7 @@
 Suivi du temps personnel, en français, pensé pour fonctionner seul : horloge de
 pointage, pauses, calendrier, statistiques, congés et sauvegardes locales.
 
-**Version : 1.0.0** — application web autonome (`pointage.html`) + application
+**Version : 1.1.0** — application web autonome (`pointage.html`) + application
 Windows (`dist/Pointage.exe`).
 
 ## Fonctionnalités
@@ -18,10 +18,24 @@ Windows (`dist/Pointage.exe`).
 - Impression du bilan mensuel (rapport propre, sans l'interface).
 - Export CSV (compatible tableur) et JSON, import avec contrôle des données.
 - Thèmes, polices, couleurs, effets, mini-fenêtre et fonds d'écran.
-- 10 vidéos en boucle libres de droit (Coverr), avec vignettes et repli animé
-  hors ligne.
+- Galerie de 16 vidéos en boucle libres de droit (Coverr), avec vignettes,
+  recherche, filtres par catégorie et repli animé hors ligne.
+- Ambiance de Noël : six vidéos hivernales, sapin, flocons de neige réglables,
+  police de titres festive optionnelle et raccourci « Fond de Noël aléatoire ».
+- Sommaire collant dans les réglages et navigation rapide entre les sections.
 - Fonctionne hors ligne (hors vidéos et polices web) ; données stockées
   localement dans le navigateur.
+
+## Nouveautés 1.1.0
+
+- Galerie de fonds enrichie : catégorie Noël, filtre par type et recherche par
+  nom (insensible aux accents).
+- Flocons animés avec densité réglable, sans effet sur les autres animations.
+- Polices de Noël appliquées uniquement aux titres, chargées à la demande.
+- Nouveau préréglage « Noël » : bokeh de lumières, neige, accent rouge et
+  typographie Cinzel Decorative.
+- Réglages réorganisés avec un sommaire collant et un repérage de la section
+  active.
 
 ## Utilisation
 
@@ -92,7 +106,9 @@ JSON/CSV sont générés localement.
 ## Crédits
 
 - Vidéos : [Coverr](https://coverr.co), libres de droit.
-- Polices : Google Fonts (Barlow, Inter, Manrope, DM Sans, etc.).
+- Polices : Google Fonts (Barlow, Inter, Manrope, DM Sans, etc.), dont les
+  polices de Noël Cinzel Decorative, Mountains of Christmas, Great Vibes et
+  Berkshire Swash, chargées uniquement lorsqu'elles sont choisies.
 - Icônes et interface : projet Pointage.
 
 ## Licence

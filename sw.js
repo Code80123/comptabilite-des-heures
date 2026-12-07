@@ -1,5 +1,5 @@
-/* Pointage 1.0.0 — service worker minimal, hors ligne sans mise en cache des vidéos. */
-const CACHE = 'pointage-v1.0.0';
+/* Pointage 1.1.0 — service worker minimal, hors ligne sans mise en cache des vidéos. */
+const CACHE = 'pointage-v1.1.0';
 const APP = new URL('./pointage.html', self.location.href).href;
 const ASSETS = [
   './',

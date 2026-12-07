@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#e4572e">
-<meta name="description" content="Pointage 1.0.0 — suivi du temps personnel, hors-ligne, calendrier, statistiques et sauvegardes locales.">
-<meta name="version" content="1.0.0">
+<meta name="description" content="Pointage 1.1.0 — suivi du temps personnel, hors-ligne, calendrier, statistiques et sauvegardes locales.">
+<meta name="version" content="1.1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'none'">
-<title>Pointage 1.0.0</title>
+<title>Pointage 1.1.0</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -27,6 +27,10 @@ body{font-family:var(--font);color:var(--text);background:var(--surface);overflo
 #bgc,#bgmedia,#bgmedia>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #bgdim{position:fixed;inset:0;z-index:-2;background:rgba(0,0,0,var(--dim));pointer-events:none}
 html[data-mode=light] #bgdim{background:rgba(255,255,255,var(--dim))}
+#snowfx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:none}
+html[data-snow=on] #snowfx{display:block}
+html[data-festive=on] h1,html[data-festive=on] h2{font-family:var(--ffest),var(--fnum),serif;letter-spacing:0}
+[hidden]{display:none!important}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 h1{font:600 clamp(30px,4vw,46px)/1.05 var(--fnum);letter-spacing:.005em}
 h2{font:600 24px/1.1 var(--fnum);margin-bottom:6px}
@@ -162,7 +166,25 @@ svg text{fill:var(--muted);font-size:12px;font-family:inherit}
 .kpi small{color:var(--muted);font-size:13px;display:block;margin-bottom:6px}.kpi b{font:600 32px/1 var(--fnum)}
 .donutwrap{display:flex;align-items:center;gap:calc(var(--gap)*1.2);flex-wrap:wrap}
 .dleg div{margin:8px 0;font-size:15px}.dleg i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:8px}
-.setgrid{display:flex;flex-direction:column;gap:var(--gap);max-width:980px}
+.setgrid{display:flex;flex-direction:column;gap:var(--gap);max-width:980px;width:100%;min-width:0}
+.setindex{position:sticky;top:0;z-index:12;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px;margin:0 0 var(--gap);border:1px solid var(--line);border-radius:calc(var(--radius) + 4px);background:rgba(var(--card-rgb),calc(var(--glass)*.9));backdrop-filter:blur(var(--cblur));min-width:0;max-width:100%}
+.setindex::-webkit-scrollbar{display:none}
+.setindex button{white-space:nowrap;padding:7px 12px;border-radius:99px;font-size:13px;color:var(--muted);border:1px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.setindex button:hover{background:var(--hover);color:var(--text)}
+.setindex button.on{background:rgba(var(--card-rgb),.85);border-color:var(--line);color:var(--text)}
+.setgrid section{scroll-margin-top:78px}
+.bggroup{margin-top:18px}
+.bggroup:first-child{margin-top:6px}
+.bggroup h3{margin:0 0 10px}
+.galfilter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 2px}
+.galfilter .chip{display:inline-flex;align-items:center;gap:5px}
+.galfilter .chip b{font:600 11px/1 var(--fnum);opacity:.6}
+.galfilter input[type=search]{flex:1;min-width:190px;padding:8px 13px;border-radius:99px;border:1px solid var(--line);background:rgba(var(--card-rgb),.5);color:var(--text);font:inherit;font-size:13px;outline:none}
+.galfilter input[type=search]:focus{border-color:var(--accent)}
+#bgEmpty{padding:18px 2px 8px}
+.season{background:rgba(240,184,64,.13);border-color:rgba(240,184,64,.4);color:var(--text)}
+.fontpick.festive{border-color:rgba(240,184,64,.32);background:linear-gradient(135deg,rgba(240,184,64,.08),rgba(228,87,46,.07))}
+.fontpick.festive b{color:#f0b840}
 .datatable{width:100%;border-collapse:collapse;font-size:14px}
 .datatable th,.datatable td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
 .datatable th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
@@ -331,8 +353,10 @@ body.noanim *,body.noanim *::before{animation-duration:.001s!important;animation
  nav .sp{display:none}
  nav .nv{flex:1;flex-direction:row;justify-content:center;gap:8px;padding:10px 6px;font-size:14px}
  nav .nv.on::before{left:12px;right:12px;top:auto;bottom:0;width:auto;height:3px}
- main{padding:16px 14px}
+ main{padding:16px 14px;width:100%;margin:0}
  .panel{padding:min(var(--gap),20px)}
+ .setindex{top:52px}
+ .setgrid section{scroll-margin-top:118px}
  .cell{min-height:70px;padding:8px}.cell .ty{display:none}.cell .ch{font-size:15px}
 }
 @media(max-width:560px){
@@ -351,6 +375,7 @@ body.noanim *,body.noanim *::before{animation-duration:.001s!important;animation
 <a class="skip" href="#view">Aller au contenu</a>
 <div id="bgwrap"><canvas id="bgc"></canvas><div id="bgmedia"></div></div>
 <div id="bgdim"></div>
+<canvas id="snowfx" aria-hidden="true"></canvas>
 <div id="app">
   <nav>
     <button class="nv" data-route="today"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Aujourd'hui</span></button>
@@ -396,12 +421,15 @@ const QUOTES=['Une pause bien prise, c’est de l’énergie en plus.','La régu
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 const LS='pointage_v2';
+const FESTIVE=['Mountains of Christmas','Great Vibes','Berkshire Swash','Cinzel Decorative'];
+const FESTIVE_URL='https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Great+Vibes&family=Berkshire+Swash&family=Cinzel+Decorative:wght@400;700&display=swap';
 const DEF=()=>({v:2,settings:{
   accent:'#e4572e',mode:'dark',font:'Barlow',fontNum:'Barlow Condensed',name:'',
   bg:{kind:'photo',id:'lac'},bgBlur:0,dim:30,glass:55,cblur:16,radius:10,gap:28,speed:1,
   anim:true,sound:true,quotes:false,lunchMin:45,autoLunch:true,nightShift:false,
   vacTotal:25,notify:false,remindAt:'08:30',autostart:false,miniOpacity:95,
   balanceBase:0,showSeconds:true,roundMin:0,maxDailyH:0,confirmOut:false,volume:70,tilt:true,glow:true,clickFx:true,trail:false,parallax:false,rainbow:false,clockGlow:true,clockScale:100,breakRemind:0,bgColor:'#14161c',bgC1:'#1a2744',bgC2:'#4a2a40',bgAngle:135,
+  snow:false,snowInt:80,festiveFont:'',
   weekly:{0:{t:'off',h:0},1:{t:'work',h:8.4},2:{t:'theory',h:0},3:{t:'theory',h:0},4:{t:'theory',h:0},5:{t:'work',h:8.4},6:{t:'off',h:0}}
 },days:{},ach:{},achInit:0,lastRemind:''});
 const clampNum=(v,d,a,b)=>{v=+v;return Number.isFinite(v)?Math.min(b,Math.max(a,v)):d};
@@ -433,6 +461,7 @@ function sanitizeSettings(src){
   o.accent=cleanColor(s.accent,d.accent);
   o.mode=['dark','light','auto'].indexOf(s.mode)>=0?s.mode:d.mode;
   o.font=cleanFont(s.font)||d.font;o.fontNum=cleanFont(s.fontNum)||d.fontNum;
+  o.festiveFont=FESTIVE.indexOf(s.festiveFont)>=0?s.festiveFont:'';
   o.name=cleanStr(s.name,'',24);
   o.remindAt=/^([01]\d|2[0-3]):[0-5]\d$/.test(s.remindAt||'')?s.remindAt:d.remindAt;
   o.bgColor=cleanColor(s.bgColor,d.bgColor);o.bgC1=cleanColor(s.bgC1,d.bgC1);o.bgC2=cleanColor(s.bgC2,d.bgC2);
@@ -441,6 +470,7 @@ function sanitizeSettings(src){
   o.lunchMin=clampNum(s.lunchMin,45,0,180);o.vacTotal=clampNum(s.vacTotal,25,0,366);o.miniOpacity=clampNum(s.miniOpacity,95,40,100);
   o.balanceBase=clampNum(s.balanceBase,0,-1000,1000);o.roundMin=clampNum(s.roundMin,0,0,30);o.maxDailyH=clampNum(s.maxDailyH,0,0,24);
   o.volume=clampNum(s.volume,70,0,100);o.clockScale=clampNum(s.clockScale,100,60,130);o.breakRemind=clampNum(s.breakRemind,0,0,480);o.bgAngle=clampNum(s.bgAngle,135,0,360);
+  o.snowInt=clampNum(s.snowInt,80,20,200);
   o.weekly={};
   for(let i=0;i<7;i++){
     const def=d.weekly[i],w=s.weekly&&s.weekly[i];
@@ -847,6 +877,12 @@ const BGS=[
   {k:'video',id:'cascade',n:'Cascade — forêt',src:'https://cdn.coverr.co/videos/coverr-waterfall-in-a-rainforest-8763/1080p.mp4',poster:'https://cdn.coverr.co/videos/coverr-waterfall-in-a-rainforest-8763/thumbnail?width=960'},
   {k:'video',id:'coucher',n:'Vallée — coucher de soleil',src:'https://cdn.coverr.co/videos/coverr-beautiful-valley-at-golden-hour-3055/1080p.mp4',poster:'https://cdn.coverr.co/videos/coverr-beautiful-valley-at-golden-hour-3055/thumbnail?width=960'},
   {k:'video',id:'feu',n:'Feu de cheminée',src:'https://cdn.coverr.co/videos/coverr-a-roaring-fire-6465/1080p.mp4',poster:'https://cdn.coverr.co/videos/coverr-a-roaring-fire-6465/thumbnail?width=960'},
+  {k:'video',id:'noel-sapin',n:'Noël — sapin illuminé',season:'noel',src:'https://cdn.coverr.co/videos/coverr-christmas-tree-in-the-dark-1610/1080p.mp4',poster:'https://cdn.coverr.co/videos/coverr-christmas-tree-in-the-dark-1610/thumbnail?width=960'},
+  {k:'video',id:'noel-lueurs',n:'Noël — lueurs de fête',season:'noel',src:'https://cdn.coverr.co/videos/coverr-bokeh-effect-of-christmas-tree-lights-6141/1080p.mp4',poster:'https://cdn.coverr.co/videos/coverr-bokeh-effect-of-christmas-tree-lights-6141/thumbnail?width=960'},
+  {k:'video',id:'noel-guirlandes',n:'Noël — guirlandes dorées',season:'noel',src:'https://cdn.coverr.co/videos/coverr-close-up-shot-of-christmas-lights-1706/1080p.mp4',poster:'https://cdn.coverr.co/videos/coverr-close-up-shot-of-christmas-lights-1706/thumbnail?width=960'},
+  {k:'video',id:'noel-boules',n:'Noël — boules colorées',season:'noel',src:'https://cdn.coverr.co/videos/coverr-christmas-ornaments-8497/1080p.mp4',poster:'https://cdn.coverr.co/videos/coverr-christmas-ornaments-8497/thumbnail?width=960'},
+  {k:'video',id:'noel-deco',n:'Noël — décorer le sapin',season:'noel',src:'https://cdn.coverr.co/videos/coverr-decorating-a-christmas-tree-with-baubles-6703/1080p.mp4',poster:'https://cdn.coverr.co/videos/coverr-decorating-a-christmas-tree-with-baubles-6703/thumbnail?width=960'},
+  {k:'video',id:'noel-ville',n:'Noël — sapin de ville',season:'noel',src:'https://cdn.coverr.co/videos/coverr-christmas-tree-in-the-city-779/1080p.mp4',poster:'https://cdn.coverr.co/videos/coverr-christmas-tree-in-the-city-779/thumbnail?width=960'},
   {k:'canvas',id:'aurore',n:'Aurore animée'},
   {k:'canvas',id:'vagues',n:'Vagues animées'},
   {k:'canvas',id:'particules',n:'Particules flottantes'},
@@ -1142,9 +1178,13 @@ function applyTheme(){
   document.body.classList.toggle('noanim',!s.anim);
   const ds=document.documentElement.dataset;
   ds.tilt=s.tilt&&s.anim?'on':'off';ds.glow=s.glow?'on':'off';ds.clockglow=s.clockGlow?'on':'off';
+  const fest=FESTIVE.indexOf(s.festiveFont)>=0?s.festiveFont:'';
+  if(fest){loadFestiveFonts();r.setProperty('--ffest',`'${fest}',cursive`)}
+  else r.removeProperty('--ffest');
+  ds.festive=fest?'on':'off';
   r.setProperty('--cs',(s.clockScale||100)/100);r.setProperty('--mo',(s.miniOpacity??95)/100);
   const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=s.accent;
-  fxApply()
+  fxApply();syncSnow()
 }
 sysLight.addEventListener('change',()=>{if(S.settings.mode==='auto')applyTheme()});
 const PRESETS={
@@ -1155,6 +1195,7 @@ const PRESETS={
  foret:{n:'Forêt',v:{mode:'dark',accent:'#7ccf8b',glass:50,cblur:18,radius:12,dim:35,font:'Manrope',fontNum:'Barlow Condensed',bg:{kind:'photo',id:'foret'}}},
  cosmos:{n:'Cosmos',v:{mode:'dark',accent:'#c471a5',glass:45,cblur:20,radius:12,dim:20,font:'DM Sans',fontNum:'Manrope',bg:{kind:'canvas',id:'nebula'}}},
  feu:{n:'Feu d\'artifice',v:{mode:'dark',accent:'#f0b840',glass:40,cblur:22,radius:14,dim:15,font:'DM Sans',fontNum:'Barlow Condensed',bg:{kind:'canvas',id:'fireworks'}}},
+ noel:{n:'Noël',v:{mode:'dark',accent:'#d64545',glass:54,cblur:18,radius:14,dim:40,bgBlur:2,font:'Barlow',fontNum:'Barlow Condensed',bg:{kind:'video',id:'noel-lueurs'},snow:true,snowInt:70,festiveFont:'Cinzel Decorative'}},
  synthwave:{n:'Synthwave',v:{mode:'dark',accent:'#ff3d8b',glass:35,cblur:20,radius:4,dim:10,font:'Space Grotesk',fontNum:'Orbitron',bg:{kind:'canvas',id:'synth'}}},
  lucioles:{n:'Lucioles',v:{mode:'dark',accent:'#c9f06a',glass:45,cblur:18,radius:16,dim:15,font:'Outfit',fontNum:'Outfit',bg:{kind:'canvas',id:'fireflies'}}},
  lave:{n:'Lave',v:{mode:'dark',accent:'#ff8a3d',glass:40,cblur:26,radius:22,dim:10,font:'Poppins',fontNum:'Bebas Neue',bg:{kind:'canvas',id:'lava'}}},
@@ -1732,31 +1773,43 @@ function bgTile(g,s){
   else if(g.k==='video')preview=`<div class="ph" style="background:linear-gradient(135deg,#1a2744,#4a2a40)"><img src="${g.poster}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.remove()"></div>`;
   else if(g.k==='grad')preview=`<div class="ph" style="background:linear-gradient(${s.bgAngle}deg,${s.bgC1},${s.bgC2})"></div>`;
   else preview=`<div class="ph" style="background:${s.bgColor}"></div>`;
-  return `<button class="th ${on}" data-bg="${g.k}:${g.id}" data-tip="${esc(g.n)}${g.k==='video'?' — vidéo en boucle':''}">${preview}<span>${g.n}</span>${g.k==='video'?'<em>▶</em>':g.k==='canvas'?'<em>∞</em>':''}</button>`
+  return `<button class="th ${on}" data-bg="${g.k}:${g.id}" data-cat="${g.k==='grad'||g.k==='solid'?'color':g.k}${g.season?' '+g.season:''}" data-name="${esc(g.n)}" data-tip="${esc(g.n)}${g.k==='video'?' — vidéo en boucle':''}">${preview}<span>${g.n}</span>${g.k==='video'?'<em>▶</em>':g.k==='canvas'?'<em>∞</em>':''}</button>`
 }
 function pageSet(){
   const s=S.settings;
+  const seasonBgs=BGS.filter(g=>g.season==='noel');
   const groups=[
+    ['Noël',seasonBgs],
     ['Photos',BGS.filter(g=>g.k==='photo')],
-    ['Vidéos en boucle',BGS.filter(g=>g.k==='video')],
+    ['Vidéos en boucle',BGS.filter(g=>g.k==='video'&&!g.season)],
     ['Animations',BGS.filter(g=>g.k==='canvas')],
     ['Couleurs',BGS.filter(g=>g.k==='grad'||g.k==='solid')]
   ];
+  const cats=[
+    ['all','Tout',BGS.length],
+    ['noel','Noël',seasonBgs.length],
+    ['photo','Photos',BGS.filter(g=>g.k==='photo').length],
+    ['video','Vidéos',BGS.filter(g=>g.k==='video').length],
+    ['canvas','Animations',BGS.filter(g=>g.k==='canvas').length],
+    ['color','Couleurs',BGS.filter(g=>g.k==='grad'||g.k==='solid').length]
+  ];
+  const sections=[['sec-identite','Identité'],['sec-typo','Typographie'],['sec-effets','Effets'],['sec-noel','Noël'],['sec-horaires','Horaires'],['sec-semaine','Semaine'],['sec-ambiance','Ambiance'],['sec-fond','Fond d’écran'],['sec-donnees','Données']];
   return `<div class="head"><div><h1>Réglages</h1><p class="muted">Personnalise ton pointage</p></div></div>
   <div class="setgrid">
-    <section class="panel"><h2>Identité</h2>
+    <div class="setindex" role="navigation" aria-label="Sections des réglages">${sections.map(([id,n],i)=>`<button data-sec="${id}" class="${i===0?'on':''}">${n}</button>`).join('')}</div>
+    <section class="panel" id="sec-identite"><h2>Identité</h2>
       <div class="row"><label for="setName">Prénom affiché</label><input id="setName" value="${esc(s.name)}" maxlength="24" style="width:220px"></div>
       <div class="row"><label for="setMode">Thème</label><select id="setMode"><option value="dark" ${s.mode==='dark'?'selected':''}>Sombre</option><option value="light" ${s.mode==='light'?'selected':''}>Clair</option><option value="auto" ${s.mode==='auto'?'selected':''}>Auto</option></select></div>
       <div class="row"><label for="setAccent">Couleur d'accent</label><div class="rr"><div class="swatches">${SWATCH.map(c=>`<button class="sw ${c===s.accent?'on':''}" style="--c:${c}" data-sw="${c}" aria-label="${c}"></button>`).join('')}</div><input type="color" id="setAccent" value="${s.accent}"></div></div>
       <div class="row"><label for="setRainbow">Accent arc-en-ciel animé</label><input type="checkbox" id="setRainbow" ${s.rainbow?'checked':''}></div>
     </section>
-    <section class="panel"><h2>Typographie</h2>
+    <section class="panel" id="sec-typo"><h2>Typographie</h2>
       <h3>Police du texte</h3><div class="fontgrid">${FONTS.map(f=>`<button class="fontpick ${s.font===f?'on':''}" data-font="${f}" style="font-family:'${f}',sans-serif"><b>${f}</b><span>Bonjour 12:34</span></button>`).join('')}</div>
       <h3>Police des chiffres</h3><div class="fontgrid">${FNUMS.map(f=>`<button class="fontpick ${s.fontNum===f?'on':''}" data-fnum="${f}" style="font-family:'${f}',sans-serif"><b>08:42</b><span>${f}</span></button>`).join('')}</div>
       <div class="row"><label>Taille de l'horloge</label><input type="range" id="setClockScale" min="60" max="130" value="${s.clockScale}"><output>${s.clockScale}%</output></div>
       <div class="row"><label for="setClockGlow">Halo lumineux sur l'horloge</label><input type="checkbox" id="setClockGlow" ${s.clockGlow?'checked':''}></div>
     </section>
-    <section class="panel"><h2>Effets</h2>
+    <section class="panel" id="sec-effets"><h2>Effets</h2>
       <div class="row"><label for="setTilt">Inclinaison 3D des cartes</label><input type="checkbox" id="setTilt" ${s.tilt?'checked':''}></div>
       <div class="row"><label for="setGlow">Lueur qui suit la souris</label><input type="checkbox" id="setGlow" ${s.glow?'checked':''}></div>
       <div class="row"><label for="setClickFx">Étincelles au clic</label><input type="checkbox" id="setClickFx" ${s.clickFx?'checked':''}></div>
@@ -1766,7 +1819,19 @@ function pageSet(){
       <div class="row"><label>Opacité mini-fenêtre</label><input type="range" id="setMiniOp" min="40" max="100" value="${s.miniOpacity}"><output>${s.miniOpacity}%</output></div>
       <div class="row"><label for="setBreakRemind">Rappel de pause après (min, 0 = off)</label><input type="number" id="setBreakRemind" min="0" max="480" step="15" value="${s.breakRemind||0}" style="width:110px"></div>
     </section>
-    <section class="panel"><h2>Horaires</h2>
+    <section class="panel" id="sec-noel"><h2>Noël <span class="tag season">Saison</span></h2>
+      <p class="muted" style="font-size:13px;margin:2px 0 10px">Une ambiance hivernale discrète : sapin, flocons et typographie festive. Le reste de l'interface garde sa police habituelle.</p>
+      <div class="presets" style="margin-bottom:12px"><button class="chip season" data-preset="noel">🎄 Activer l'ambiance de Noël</button><button class="chip" id="noelBg">Fond de Noël aléatoire</button></div>
+      <div class="row"><label for="setSnow">Flocons de neige</label><input type="checkbox" id="setSnow" ${s.snow?'checked':''}></div>
+      <div class="row"><label>Densité des flocons</label><input type="range" id="setSnowInt" min="20" max="200" step="5" value="${s.snowInt||80}"><output>${s.snowInt||80}%</output></div>
+      <h3>Police des titres</h3>
+      <div class="fontgrid">
+        <button class="fontpick ${!s.festiveFont?'on':''}" data-festive="" style="font-family:var(--font)"><b>Aa</b><span>Aucune — police actuelle</span></button>
+        ${FESTIVE.map(f=>`<button class="fontpick festive ${s.festiveFont===f?'on':''}" data-festive="${f}" style="font-family:'${f}',cursive"><b>Noël</b><span>${f}</span></button>`).join('')}
+      </div>
+      <p class="muted" style="font-size:12px">Les polices de Noël sont chargées uniquement si tu en choisis une. Sans connexion, la police des titres prend le relais.</p>
+    </section>
+    <section class="panel" id="sec-horaires"><h2>Horaires</h2>
       <div class="row"><label for="setLunch">Pause midi (min)</label><input type="number" id="setLunch" min="0" max="180" value="${s.lunchMin}" style="width:110px"></div>
       <div class="row"><label for="setRound">Arrondi (min)</label><input type="number" id="setRound" min="0" max="30" value="${s.roundMin}" style="width:110px"></div>
       <div class="row"><label for="setAuto">Pause midi auto</label><input type="checkbox" id="setAuto" ${s.autoLunch?'checked':''}></div>
@@ -1775,13 +1840,13 @@ function pageSet(){
       <div class="row"><label for="setBase">Solde de base (h)</label><input type="number" id="setBase" step="0.25" value="${s.balanceBase||0}" style="width:110px"></div>
       <div class="row"><label for="setVac">Congés annuels (jours)</label><input type="number" id="setVac" min="0" max="366" value="${s.vacTotal||0}" style="width:110px"></div>
     </section>
-    <section class="panel"><h2>Semaine type</h2>
+    <section class="panel" id="sec-semaine"><h2>Semaine type</h2>
       ${[1,2,3,4,5,6,0].map(i=>{
         const w=s.weekly[i]||{t:'off',h:0};
         return `<div class="row"><label>${WD[i]}</label><div class="rr"><select data-wd="${i}" data-wf="t">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}" ${w.t===k?'selected':''}>${t.n}</option>`).join('')}</select><input type="number" min="0" max="16" step="0.1" data-wd="${i}" data-wf="h" value="${w.h||0}" style="width:80px"><span class="muted">h</span></div></div>`
       }).join('')}
     </section>
-    <section class="panel"><h2>Ambiance</h2>
+    <section class="panel" id="sec-ambiance"><h2>Ambiance</h2>
       <div class="row"><label for="setSpeed">Vitesse des animations</label><input type="range" id="setSpeed" min=".4" max="2" step=".1" value="${s.speed}"><output>${s.speed.toFixed(1)}×</output></div>
       <div class="row"><label for="setAnim">Animations</label><input type="checkbox" id="setAnim" ${s.anim?'checked':''}></div>
       <div class="row"><label for="setSound">Sons</label><input type="checkbox" id="setSound" ${s.sound?'checked':''}></div>
@@ -1791,7 +1856,7 @@ function pageSet(){
       <div class="row"><label for="setConfirm">Confirmer avant de partir</label><input type="checkbox" id="setConfirm" ${s.confirmOut?'checked':''}></div>
       <div class="row"><label for="setSec">Afficher les secondes</label><input type="checkbox" id="setSec" ${s.showSeconds!==false?'checked':''}></div>
     </section>
-    <section class="panel"><h2>Fond d'écran</h2>
+    <section class="panel" id="sec-fond"><h2>Fond d'écran</h2>
       <div class="presets" style="margin-bottom:12px">${Object.entries(PRESETS).map(([k,p])=>`<button class="chip" data-preset="${k}">${p.n}</button>`).join('')}</div>
       <div class="row"><label>Flou du fond</label><input type="range" id="setBgBlur" min="0" max="20" value="${s.bgBlur}"><output>${s.bgBlur}px</output></div>
       <div class="row"><label>Assombrissement</label><input type="range" id="setDim" min="0" max="80" value="${s.dim}"><output>${s.dim}%</output></div>
@@ -1799,7 +1864,12 @@ function pageSet(){
       <div class="row"><label>Flou panneaux</label><input type="range" id="setCblur" min="0" max="40" value="${s.cblur}"><output>${s.cblur}px</output></div>
       <div class="row"><label>Arrondi</label><input type="range" id="setRadius" min="0" max="24" value="${s.radius}"><output>${s.radius}px</output></div>
       <div class="row"><label>Espacement</label><input type="range" id="setGap" min="12" max="48" value="${s.gap}"><output>${s.gap}px</output></div>
-      <div id="bgGal" style="margin-top:14px">${groups.map(([label,list])=>`<h3>${label}</h3><div class="gal">${list.map(g=>bgTile(g,s)).join('')}</div>`).join('')}</div>
+      <div class="galfilter" id="bgFilter" role="group" aria-label="Filtrer les fonds">
+        ${cats.map(([k,n,c])=>`<button class="chip ${k==='all'?'on':''}" data-cat="${k}">${n} <b>${c}</b></button>`).join('')}
+        <input type="search" id="bgSearch" placeholder="Rechercher un fond…" aria-label="Rechercher un fond" autocomplete="off">
+      </div>
+      <div id="bgGal" style="margin-top:14px">${groups.map(([label,list])=>`<div class="bggroup"><h3>${label}</h3><div class="gal">${list.map(g=>bgTile(g,s)).join('')}</div></div>`).join('')}</div>
+      <p id="bgEmpty" class="muted" hidden>Aucun fond ne correspond à cette recherche.</p>
       <p class="muted" style="font-size:12px;margin-top:10px">Les vidéos sont libres de droit et diffusées depuis Coverr. Une connexion internet est nécessaire ; un fond animé prend le relais hors ligne.</p>
       <h3>Couleurs perso</h3>
       <div class="row"><label>Couleur unie</label><input type="color" id="setBgColor" value="${s.bgColor}"></div>
@@ -1808,14 +1878,14 @@ function pageSet(){
       <div class="row"><label>Image ou vidéo (max 20 Mo)</label><input type="file" id="bgFile" accept="image/*,video/*"></div>
       <div class="row"><label>Lien d'une image ou vidéo</label><div class="rr"><input type="url" id="bgUrl" placeholder="https://…" value="${s.bg.kind==='url'?esc(s.bg.url):''}" style="width:240px"><button class="btn" id="bgUrlOk">Appliquer</button></div></div>
     </section>
-    <section class="panel"><h2>Données</h2>
+    <section class="panel" id="sec-donnees"><h2>Données</h2>
       <p class="muted" style="font-size:13px">Tes données restent sur cet appareil (localStorage). Fais une sauvegarde avant de changer de machine.</p>
       <div class="row"><label>Exporter (JSON)</label><button class="btn" id="expJson">💾 Télécharger</button></div>
       <div class="row"><label>Exporter (CSV)</label><button class="btn" id="expCsv">📄 Tableur</button></div>
       <div class="row"><label>Importer un JSON</label><input type="file" id="impJson" accept="application/json"></div>
       <div class="row"><label>Réinitialiser</label><button class="btn danger" id="resetAll">⚠ Tout effacer</button></div>
     </section>
-    <div class="versionline"><span>Pointage 1.0.0</span><span>Fonctionne hors ligne · données stockées localement</span></div>
+    <div class="versionline"><span>Pointage 1.1.0</span><span>Fonctionne hors ligne · données stockées localement</span></div>
   </div>`;
 }
 
@@ -1860,6 +1930,15 @@ function runTests(){
     try{S.settings.weekly[3]={t:'work',h:0};if(expectedMs(k)!==0)throw 'attendu 0, obtenu '+expectedMs(k)}
     finally{S.settings.weekly[3]=oldW}
   });
+  t('réglages de Noël filtrés',()=>{
+    const bad=sanitizeSettings({snowInt:999,festiveFont:'Comic Sans MS'});
+    if(bad.snowInt!==200||bad.festiveFont!=='')throw 'valeurs invalides conservées';
+    const ok=sanitizeSettings({snow:true,snowInt:20,festiveFont:'Cinzel Decorative'});
+    if(!ok.snow||ok.snowInt!==20||ok.festiveFont!=='Cinzel Decorative')throw 'valeurs valides perdues'
+  });
+  t('fonds de Noël disponibles',()=>{
+    if(BGS.filter(g=>g.season==='noel').length!==6)throw 'attendu 6 fonds de Noël'
+  });
   console.log('Tests terminés');
 }
 
@@ -1880,10 +1959,12 @@ function exportCSV(){
   }
   const csv='\uFEFF'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n');
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pointage-1.0.0-'+todayK+'.csv';a.click();
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pointage-1.1.0-'+todayK+'.csv';a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Export CSV téléchargé')
 }
+let setSpy=null;
 function wireSet(){
+  if(setSpy){removeEventListener('scroll',setSpy);setSpy=null}
   let e_;const bind=(id,fn)=>{const e=$('#'+id);if(e){const run=()=>{const r=fn(e);if(r&&typeof r.then==='function')r.then(()=>save());else save()};e.oninput=run;e.onchange=run}};
   bind('setName',e=>S.settings.name=e.value);
   bind('setMode',e=>{S.settings.mode=e.value;applyTheme()});
@@ -1919,6 +2000,8 @@ function wireSet(){
   e_=$('#setVolume');if(e_)e_.onchange=()=>beep(SND.in);
   bind('setMiniOp',e=>{S.settings.miniOpacity=+e.value;applyTheme();e.nextElementSibling.textContent=e.value+'%'});
   bind('setBreakRemind',e=>S.settings.breakRemind=Math.max(0,+e.value||0));
+  bind('setSnow',e=>{S.settings.snow=e.checked;applyTheme()});
+  bind('setSnowInt',e=>{S.settings.snowInt=+e.value;applyTheme();e.nextElementSibling.textContent=e.value+'%'});
   bind('setVac',e=>S.settings.vacTotal=Math.max(0,+e.value||0));
   bind('setRemind',e=>{if(/^([01]\d|2[0-3]):[0-5]\d$/.test(e.value))S.settings.remindAt=e.value});
   bind('setBgColor',e=>{S.settings.bgColor=e.value;S.settings.bg={kind:'solid',id:'uni'};applyBg()});
@@ -1927,15 +2010,56 @@ function wireSet(){
   $$('[data-sw]').forEach(b=>b.onclick=()=>{S.settings.accent=b.dataset.sw;S.settings.rainbow=false;save();applyTheme();$$('[data-sw]').forEach(x=>x.classList.toggle('on',x===b));$('#setAccent').value=b.dataset.sw;const r=$('#setRainbow');if(r)r.checked=false});
   $$('[data-font]').forEach(b=>b.onclick=()=>{S.settings.font=b.dataset.font;save();applyTheme();$$('[data-font]').forEach(x=>x.classList.toggle('on',x===b))});
   $$('[data-fnum]').forEach(b=>b.onclick=()=>{S.settings.fontNum=b.dataset.fnum;save();applyTheme();$$('[data-fnum]').forEach(x=>x.classList.toggle('on',x===b))});
+  $$('#sec-noel [data-festive]').forEach(b=>b.onclick=()=>{
+    S.settings.festiveFont=b.dataset.festive||'';save();applyTheme();
+    $$('#sec-noel [data-festive]').forEach(x=>x.classList.toggle('on',x===b));
+    toast(S.settings.festiveFont?'Police de Noël appliquée':'Police habituelle rétablie')
+  });
   const bf=$('#bgFile');if(bf)bf.onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>20*1024*1024){toast('Fichier trop lourd : max 20 Mo');return}try{await idbSet('bg',f);S.settings.bg={kind:'custom',id:'file'};save();applyBg();toast('Fond personnalisé appliqué')}catch(err){toast('Impossible d’enregistrer ce fichier')}};
   const bu=$('#bgUrlOk');if(bu)bu.onclick=()=>{const u=($('#bgUrl').value||'').trim();if(!/^https?:\/\//i.test(u)){toast('Colle un lien qui commence par https://');return}S.settings.bg={kind:'url',id:'url',url:u};save();applyBg();toast('Fond appliqué')};
   $$('[data-wd]').forEach(e=>e.oninput=()=>{const i=+e.dataset.wd,f=e.dataset.wf;S.settings.weekly[i]=S.settings.weekly[i]||{t:'off',h:0};if(f==='t')S.settings.weekly[i].t=e.value;else S.settings.weekly[i].h=+e.value||0;save()});
   $$('[data-preset]').forEach(b=>b.onclick=()=>{Object.assign(S.settings,PRESETS[b.dataset.preset].v);save();applyTheme();applyBg();render();toast('Ambiance : '+PRESETS[b.dataset.preset].n)});
   $$('#bgGal .th').forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.bg.split(':');S.settings.bg={kind:k,id};save();applyBg();$$('#bgGal .th').forEach(x=>x.classList.toggle('on',x===b));toast('Fond mis à jour')});
+  const nb=$('#noelBg');if(nb)nb.onclick=()=>{
+    const list=BGS.filter(g=>g.season==='noel'),g=list[Math.floor(Math.random()*list.length)];
+    S.settings.bg={kind:g.k,id:g.id};save();applyBg();
+    $$('#bgGal .th').forEach(x=>x.classList.toggle('on',x.dataset.bg===g.k+':'+g.id));
+    toast('Fond : '+g.n)
+  };
+  const norm=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const filterBg=()=>{
+    const q=norm($('#bgSearch')?.value.trim()),active=$('#bgFilter .chip.on'),cat=active?active.dataset.cat:'all';
+    let shown=0;
+    $$('#bgGal .th').forEach(t=>{
+      const ok=(cat==='all'||(t.dataset.cat||'').split(' ').includes(cat))&&(!q||norm(t.dataset.name).includes(q));
+      t.hidden=!ok;if(ok)shown++
+    });
+    $$('#bgGal .bggroup').forEach(g=>{g.hidden=!g.querySelector('.th:not([hidden])')});
+    const empty=$('#bgEmpty');if(empty)empty.hidden=shown>0
+  };
+  $$('#bgFilter .chip').forEach(b=>b.onclick=()=>{
+    $$('#bgFilter .chip').forEach(x=>x.classList.toggle('on',x===b));filterBg()
+  });
+  const bgSearch=$('#bgSearch');if(bgSearch)bgSearch.oninput=filterBg;
+  filterBg();
+  const secBtns=$$('.setindex [data-sec]');
+  const secs=secBtns.map(b=>document.getElementById(b.dataset.sec)).filter(Boolean);
+  secBtns.forEach(b=>b.onclick=()=>{
+    const t=document.getElementById(b.dataset.sec);if(!t)return;
+    secBtns.forEach(x=>x.classList.toggle('on',x===b));
+    t.scrollIntoView({behavior:'smooth',block:'start'})
+  });
+  const spy=()=>{
+    if(!secs.length)return;
+    let cur=secs[0];
+    for(const sec of secs){if(sec.getBoundingClientRect().top<=140)cur=sec;else break}
+    secBtns.forEach(x=>x.classList.toggle('on',x.dataset.sec===cur.id))
+  };
+  setSpy=spy;addEventListener('scroll',spy,{passive:true});spy();
   $('#expJson').onclick=()=>{
-    const payload={meta:{app:'Pointage',version:'1.0.0',exportedAt:new Date().toISOString()},settings:S.settings,days:S.days,ach:S.ach,achInit:S.achInit,lastRemind:S.lastRemind};
+    const payload={meta:{app:'Pointage',version:'1.1.0',exportedAt:new Date().toISOString()},settings:S.settings,days:S.days,ach:S.ach,achInit:S.achInit,lastRemind:S.lastRemind};
     const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pointage-1.0.0-'+dkey(new Date())+'.json';a.click();
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pointage-1.1.0-'+dkey(new Date())+'.json';a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Sauvegarde téléchargée')
   };
   $('#expCsv').onclick=exportCSV;
@@ -1957,6 +2081,7 @@ function wireSet(){
 }
 const _render_orig=render;
 render=function(){
+  if(route!=='set'&&setSpy){removeEventListener('scroll',setSpy);setSpy=null}
   _render_orig();
   if(route==='stats')wireStats();
   else if(route==='set')wireSet();
@@ -2064,6 +2189,60 @@ function breakCheck(m,st,now){
   if(now-from>lim*6e4&&now-breakWarned>lim*6e4){breakWarned=now;toast(`Tu travailles depuis ${fmtDur(now-from)} : pense à une pause ☕`);notify('Pause ?','Ça fait un moment que tu travailles.')}
 }
 
+/* ===== neige & typographie de Noël ===== */
+let snowRaf=0,snowOn=false,snowFlakes=[],snowW=0,snowH=0,snowLast=0;
+function loadFestiveFonts(){
+  if($('#festiveFonts'))return;
+  const l=document.createElement('link');l.id='festiveFonts';l.rel='stylesheet';l.href=FESTIVE_URL;
+  document.head.append(l)
+}
+function snowResize(){
+  const c=$('#snowfx'),dpr=Math.min(2,window.devicePixelRatio||1),w=innerWidth,h=innerHeight;
+  if(snowW===w&&snowH===h&&c.width===Math.round(w*dpr)&&c.height===Math.round(h*dpr))return;
+  snowW=w;snowH=h;
+  c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
+  c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)
+}
+function snowMake(n){
+  snowFlakes=Array.from({length:n},()=>({
+    x:Math.random()*snowW,y:Math.random()*snowH,
+    r:.9+Math.random()*2.4,vy:8+Math.random()*22,vx:-6+Math.random()*12,
+    ph:Math.random()*6.28,a:.3+Math.random()*.5
+  }))
+}
+function snowStop(){
+  cancelAnimationFrame(snowRaf);snowRaf=0;
+  const c=$('#snowfx');if(c)c.getContext('2d').clearRect(0,0,c.width,c.height)
+}
+function syncSnow(){
+  const on=!!S.settings.snow&&!!S.settings.anim&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  snowOn=on;document.documentElement.dataset.snow=on?'on':'off';
+  if(!on){snowStop();return}
+  snowResize();
+  const n=Math.max(14,Math.round(90*(S.settings.snowInt||80)/100));
+  if(snowFlakes.length!==n)snowMake(n);
+  if(!snowRaf&&!document.hidden){snowLast=0;snowRaf=requestAnimationFrame(snowFrame)}
+}
+function snowFrame(t){
+  if(!snowOn){snowRaf=0;return}
+  const dt=snowLast?Math.min(.05,(t-snowLast)/1000):.016;snowLast=t;
+  const c=$('#snowfx'),x=c.getContext('2d');
+  x.clearRect(0,0,snowW,snowH);x.fillStyle='#fff';
+  for(const f of snowFlakes){
+    f.y+=f.vy*dt*(S.settings.speed||1);
+    f.x+=(f.vx+Math.sin(t/1600+f.ph)*10)*dt;
+    if(f.y>snowH+4){f.y=-4;f.x=Math.random()*snowW}
+    if(f.x>snowW+4)f.x=-4;else if(f.x<-4)f.x=snowW+4;
+    x.globalAlpha=f.a;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()
+  }
+  x.globalAlpha=1;snowRaf=requestAnimationFrame(snowFrame)
+}
+addEventListener('resize',()=>{if(snowOn)snowResize()});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){cancelAnimationFrame(snowRaf);snowRaf=0}
+  else if(snowOn&&!snowRaf){snowLast=0;snowRaf=requestAnimationFrame(snowFrame)}
+});
+
 // Init
 applyTheme();applyBg();fixForgotten();checkAch(true);
 const hash=location.hash.replace('#/','');
@@ -2073,7 +2252,7 @@ addEventListener('hashchange',()=>{const h=location.hash.replace('#/','');setRou
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){
   addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.warn('Service worker indisponible',e)))
 }
-console.info('Pointage 1.0.0');
+console.info('Pointage 1.1.0');
 </script>
 </body>
 </html>
