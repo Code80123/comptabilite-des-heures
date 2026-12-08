@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Télécharger Pointage, application web de suivi du temps : aucun exécutable, aucune installation, aucun avertissement antivirus.">
+<meta name="theme-color" content="#10131a">
+<title>Télécharger Pointage — application web sans installation</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #10131a;
+    --surface: #171b24;
+    --surface-2: #1e2430;
+    --text: #f4f1ec;
+    --muted: rgba(244, 241, 236, .72);
+    --accent: #e4572e;
+    --accent-hover: #f06a43;
+    --ok: #5fcf80;
+    --line: rgba(255, 255, 255, .14);
+    --radius: 14px;
+    --shadow: 0 18px 50px rgba(0, 0, 0, .35);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(228, 87, 46, .18), transparent 65%),
+      radial-gradient(700px 450px at 100% 0%, rgba(95, 207, 128, .10), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  a { color: var(--accent); }
+  a:hover { color: var(--accent-hover); }
+  main { width: min(1060px, 100%); margin: 0 auto; padding: 48px 20px 40px; }
+  header { max-width: 760px; margin-bottom: 30px; }
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .brand img { width: 48px; height: 48px; border-radius: 12px; }
+  .brand span { font-weight: 700; letter-spacing: .02em; }
+  .eyebrow {
+    margin: 0 0 6px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 46px); line-height: 1.1; letter-spacing: -.02em; }
+  .lead { margin: 0; color: var(--muted); font-size: 18px; }
+  .lead strong { color: var(--text); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin: 30px 0 18px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    box-shadow: var(--shadow);
+  }
+  .card h2 { margin: 0; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .card .btn { margin-top: auto; }
+  .badge {
+    align-self: flex-start;
+    padding: 3px 9px;
+    border: 1px solid rgba(95, 207, 128, .35);
+    border-radius: 999px;
+    background: rgba(95, 207, 128, .10);
+    color: var(--ok);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .06);
+    color: var(--text);
+    font: inherit;
+    font-weight: 650;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, transform .15s;
+  }
+  .btn:hover { background: rgba(255, 255, 255, .11); border-color: rgba(255, 255, 255, .28); color: var(--text); }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--accent); border-color: transparent; color: #fff; }
+  .btn.primary:hover { background: var(--accent-hover); }
+  .hint { color: var(--muted); font-size: 12.5px; }
+  .panel {
+    margin-top: 18px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, .035);
+  }
+  .panel h2 { margin: 0 0 12px; font-size: 20px; }
+  .panel p, .panel li { color: var(--muted); }
+  .panel ul, .panel ol { margin: 10px 0 0; padding-left: 22px; }
+  .panel li + li { margin-top: 6px; }
+  .panel strong { color: var(--text); }
+  .note { border-color: rgba(240, 184, 64, .28); background: rgba(240, 184, 64, .055); }
+  kbd {
+    padding: 1px 6px;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, .06);
+    font: inherit;
+    font-size: .92em;
+  }
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    justify-content: space-between;
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--text); }
+  @media (max-width: 520px) {
+    main { padding-top: 30px; }
+    .panel { padding: 19px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="48" height="48">
+      <span>Pointage</span>
+    </div>
+    <p class="eyebrow">Version 1.2.0</p>
+    <h1>Télécharger Pointage</h1>
+    <p class="lead">Suivi du temps personnel, calendrier, statistiques et congés.
+      <strong>Aucun exécutable, aucune installation, aucun avertissement antivirus.</strong></p>
+  </header>
+
+  <section class="grid" aria-label="Modes de téléchargement">
+    <article class="card">
+      <span class="badge">Recommandé</span>
+      <h2>Utiliser en ligne</h2>
+      <p>Rien à télécharger. L'application s'ouvre dans votre navigateur et
+        fonctionne hors ligne après la première visite.</p>
+      <a class="btn primary" href="./pointage.html">Ouvrir l'application</a>
+    </article>
+
+    <article class="card">
+      <h2>Fichier HTML unique</h2>
+      <p>Un seul fichier <code>Pointage.html</code> d'environ 160 Ko. Double-cliquez
+        dessus pour l'ouvrir, même sans connexion.</p>
+      <p class="hint">Les icônes et le mode hors ligne sont optionnels.</p>
+      <a class="btn" href="./pointage.html" download="Pointage.html">Télécharger Pointage.html</a>
+    </article>
+
+    <article class="card">
+      <h2>Pack web complet</h2>
+      <p>HTML, icônes, manifeste et service worker dans un ZIP, pour héberger
+        l'application vous-même.</p>
+      <p class="hint">Aucun fichier .exe dans l'archive.</p>
+      <a class="btn" href="https://github.com/Code80123/comptabilite-des-heures/releases/latest/download/Pointage-web.zip">Télécharger le ZIP</a>
+    </article>
+  </section>
+
+  <section class="panel">
+    <h2>Installer comme une application</h2>
+    <p>Edge et Chrome peuvent installer Pointage dans une fenêtre dédiée, avec
+      un raccourci sur le bureau. Aucun exécutable n'est téléchargé : le
+      navigateur crée lui-même l'application.</p>
+    <ul>
+      <li><strong>Microsoft Edge :</strong> ouvrir l'application, menu <kbd>…</kbd> →
+        <strong>Applications</strong> → <strong>Installer ce site en tant qu'application</strong>.</li>
+      <li><strong>Google Chrome :</strong> ouvrir l'application, cliquer sur l'icône
+        d'installation dans la barre d'adresse, ou menu <kbd>⋮</kbd> →
+        <strong>Installer Pointage</strong>.</li>
+      <li><strong>Firefox :</strong> ajouter la page aux favoris ; l'application
+        reste utilisable dans un onglet.</li>
+    </ul>
+  </section>
+
+  <section class="panel note">
+    <h2>Ancienne version Windows</h2>
+    <p><strong>Pointage.exe n'est plus distribué.</strong> Windows Defender le
+      signalait à tort comme un virus : c'était un faux positif sur un exécutable
+      .NET non signé. Le projet est désormais uniquement web, il n'y a donc plus
+      de binaire à analyser.</p>
+    <p>Si vous utilisiez l'ancienne application, exportez vos données en JSON
+      depuis <strong>Réglages → Données → Exporter (JSON)</strong> avant de la
+      désinstaller, puis importez ce fichier dans la version web.</p>
+  </section>
+
+  <footer>
+    <span>Pointage 1.2.0 — MIT</span>
+    <span>
+      <a href="./pointage.html">Application</a> ·
+      <a href="https://github.com/Code80123/comptabilite-des-heures">Code source</a> ·
+      <a href="https://github.com/Code80123/comptabilite-des-heures/blob/main/LICENSE">Licence</a>
+    </span>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,8 +1,9 @@
-# Build
+# Ancienne version Windows (supprimée : distribution 100 % web)
 .build/
-dist/*.pdb
-desktop/bin/
-desktop/obj/
+dist/
+*.exe
+*.pdb
+*.nupkg
 
 # Éditeurs
 .vs/

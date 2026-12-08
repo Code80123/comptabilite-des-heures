@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#e4572e">
-<meta name="description" content="Pointage 1.1.0 — suivi du temps personnel, hors-ligne, calendrier, statistiques et sauvegardes locales.">
-<meta name="version" content="1.1.0">
+<meta name="description" content="Pointage 1.2.0 — suivi du temps personnel, hors-ligne, calendrier, statistiques et sauvegardes locales.">
+<meta name="version" content="1.2.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'none'">
-<title>Pointage 1.1.0</title>
+<title>Pointage 1.2.0</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -1885,7 +1885,7 @@ function pageSet(){
       <div class="row"><label>Importer un JSON</label><input type="file" id="impJson" accept="application/json"></div>
       <div class="row"><label>Réinitialiser</label><button class="btn danger" id="resetAll">⚠ Tout effacer</button></div>
     </section>
-    <div class="versionline"><span>Pointage 1.1.0</span><span>Fonctionne hors ligne · données stockées localement</span></div>
+    <div class="versionline"><span>Pointage 1.2.0</span><span><a href="https://code80123.github.io/comptabilite-des-heures/telecharger.html" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">Télécharger</a> · Fonctionne hors ligne · données stockées localement</span></div>
   </div>`;
 }
 
@@ -1959,7 +1959,7 @@ function exportCSV(){
   }
   const csv='\uFEFF'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n');
   const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pointage-1.1.0-'+todayK+'.csv';a.click();
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pointage-1.2.0-'+todayK+'.csv';a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Export CSV téléchargé')
 }
 let setSpy=null;
@@ -2057,9 +2057,9 @@ function wireSet(){
   };
   setSpy=spy;addEventListener('scroll',spy,{passive:true});spy();
   $('#expJson').onclick=()=>{
-    const payload={meta:{app:'Pointage',version:'1.1.0',exportedAt:new Date().toISOString()},settings:S.settings,days:S.days,ach:S.ach,achInit:S.achInit,lastRemind:S.lastRemind};
+    const payload={meta:{app:'Pointage',version:'1.2.0',exportedAt:new Date().toISOString()},settings:S.settings,days:S.days,ach:S.ach,achInit:S.achInit,lastRemind:S.lastRemind};
     const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pointage-1.1.0-'+dkey(new Date())+'.json';a.click();
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pointage-1.2.0-'+dkey(new Date())+'.json';a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('Sauvegarde téléchargée')
   };
   $('#expCsv').onclick=exportCSV;
@@ -2252,7 +2252,7 @@ addEventListener('hashchange',()=>{const h=location.hash.replace('#/','');setRou
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){
   addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.warn('Service worker indisponible',e)))
 }
-console.info('Pointage 1.1.0');
+console.info('Pointage 1.2.0');
 </script>
 </body>
 </html>
