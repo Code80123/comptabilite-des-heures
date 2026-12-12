@@ -1,5 +1,5 @@
-/* Pointage 1.3.1 — service worker minimal, hors ligne sans mise en cache des vidéos. */
-const CACHE = 'pointage-v1.3.1';
+/* Pointage 1.3.2 - service worker minimal, hors ligne sans mise en cache des vidéos. */
+const CACHE = 'pointage-v1.3.2';
 const APP = new URL('./pointage.html', self.location.href).href;
 const ASSETS = [
   './',
@@ -17,10 +17,12 @@ const ASSETS = [
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE)
-      .then(cache => cache.addAll(ASSETS))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE).then(cache => cache.addAll(ASSETS))
   );
+});
+
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', event => {

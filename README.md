@@ -3,7 +3,7 @@
 Suivi du temps personnel, en français, pensé pour fonctionner seul : horloge de
 pointage, pauses, calendrier, statistiques, congés et sauvegardes locales.
 
-**Version 1.3.1 — application web autonome, 100 % HTML/CSS/JavaScript. Aucun
+**Version 1.3.2 — application web autonome, 100 % HTML/CSS/JavaScript. Aucun
 exécutable, aucune installation.**
 
 - **Ouvrir l'application :** <https://code80123.github.io/comptabilite-des-heures/>
@@ -26,18 +26,41 @@ après les signatures, le projet est désormais **uniquement web** :
 ## Fonctionnalités
 
 - Pointage d'arrivée / départ, pauses et pause de midi automatique.
-- Journée en cours, semaine type et départ estimé.
+- Journée en cours, semaine type, semaine alternée A/B et départ estimé.
+- **Veilleuse plein écran** : heure géante, état, temps travaillé / restant,
+  départ estimé et barre de progression, avec les boutons Arriver / Partir,
+  Pause et Midi directement sur l'écran nocturne. Plein écran automatique et
+  maintien de l'écran allumé quand le navigateur l'autorise. Touche `V` pour
+  l'ouvrir, `Échap` pour revenir.
 - Calendrier mensuel, édition d’un jour, sélection multiple, sélection de périodes
-  (Maj + clic), sélection complète du mois et application groupée des types de journée.
+  (Maj + clic), sélection complète du mois, sélection tactile par appui long et
+  application groupée des types de journée.
+- Compteurs du mois (jours fériés, vacances scolaires, notes), icônes de note et
+  événements personnels avec effet sur le type de journée.
 - Import des vacances scolaires et jours fériés en Suisse (par canton) et en France
-  métropolitaine (zones A, B et C), avec conservation locale pour le mode hors ligne.
+  métropolitaine (zones A, B et C), avec conservation locale pour le mode hors ligne
+  et source de secours pour les jours fériés français.
 - Distinction entre vacances scolaires, jours fériés et congés personnels : les
   vacances scolaires importées ne consomment pas le solde de congés personnels.
+- Congés : total annuel, report de l'année précédente, demi-journées et solde restant.
+- Lieux de travail personnalisables, ajoutés à la liste déroulante de chaque journée.
+- **Profils / employeurs** séparés : chaque profil conserve ses heures, son
+  calendrier et ses réglages. Le prénom affiché reste commun.
 - Statistiques : heures travaillées, prévues, solde, séries, répartition,
   activités des 26 dernières semaines, top 5 des journées.
+- Périodes **année** et **personnalisée** (deux dates), avec **bilan imprimable**
+  jour par jour au format PDF via l'impression du navigateur.
 - Vue globale : mois, année, congés posés et solde cumulé.
 - Impression du bilan mensuel (rapport propre, sans l'interface).
-- Export CSV (compatible tableur) et JSON, import avec contrôle des données.
+- Export CSV, JSON et **iCal** (`.ics`, compatible agenda), import JSON avec
+  aperçu détaillé, sauvegarde préalable et annulation en un clic.
+- **Sauvegardes locales automatiques** (8 emplacements), restauration et suppression
+  depuis les réglages, avec annulation possible.
+- Bandeau de mise à jour PWA : la nouvelle version est téléchargée en arrière-plan et
+  l'application propose de recharger sans perdre les données.
+- Assistant de premier lancement (prénom, horaires, pause, congés, pays/région,
+  import du calendrier).
+- Aide des raccourcis clavier avec `?`.
 - Thèmes, polices, couleurs, effets, mini-fenêtre et fonds d'écran.
 - Galerie de 16 vidéos en boucle libres de droit (Coverr), avec vignettes,
   recherche, filtres par catégorie et repli animé hors ligne.
@@ -46,6 +69,40 @@ après les signatures, le projet est désormais **uniquement web** :
 - Sommaire collant dans les réglages et navigation rapide entre les sections.
 - Fonctionne hors ligne (hors vidéos et polices web) ; données stockées
   localement dans le navigateur.
+
+## Nouveautés 1.3.2
+
+Version « fiabilité et finitions ».
+
+- **Veilleuse plein écran** : heure, état, temps travaillé, reste à faire, départ
+  estimé, progression, boutons Arriver / Partir / Pause / Midi, plein écran et
+  Wake Lock optionnel. `V` ouvre ou ferme la veilleuse, `Échap` la quitte.
+- **Arrondi corrigé** : plus aucune heure enregistrée dans le futur. Une arrivée
+  est arrondie vers le bas ; un départ arrondi au plus proche redescend si besoin.
+- **Sauvegardes locales** : huit sauvegardes automatiques (au plus une toutes les
+  six heures) et manuelles, avec restauration, suppression et annulation.
+- **Import JSON sécurisé** : aperçu du nombre de journées, du calendrier, de la
+  période et de la date d'export ; sauvegarde automatique avant remplacement et
+  bouton **Annuler** après l'import.
+- **Calendrier plus robuste** : source officielle française Etalab puis secours
+  Le Jour Off ; les données scolaires expirées restent utilisables avec un
+  avertissement. Les vacances d'été françaises 2028 dont la fin n'est pas encore
+  publiée sont complétées jusqu'au 31 août et signalées « fin estimée ».
+- **Mise à jour PWA** : le service worker attend la confirmation de l'utilisateur,
+  un bandeau permet de recharger quand la nouvelle version est prête.
+- **Assistant de premier lancement** et aide des raccourcis avec `?`.
+- **Profils / employeurs** : jeux de données séparés, changement à chaud,
+  création, renommage et suppression.
+- **Horaires alternés A/B** (semaine impaire / paire), **demi-journées de congé**,
+  **report de congés** et **lieux de travail personnalisés**.
+- **Événements personnels** dans le calendrier, avec catégorie et effet possible
+  sur le type de journée (libre, congé, férié, vacances scolaires, maladie).
+- **Statistiques année et période personnalisée**, **bilan annuel imprimable** et
+  **export iCal**.
+- Compteurs fériés / vacances scolaires / notes et icônes de note dans le
+  calendrier ; sélection tactile par appui long.
+- Corrections de finition et tests de non-régression étendus (pointage, calendrier,
+  sauvegardes, profils, import/export, veilleuse, mobile et mode hors ligne).
 
 ## Nouveautés 1.3.1
 
@@ -144,13 +201,15 @@ dossier.
 ## Données et confidentialité
 
 Aucun compte, aucun serveur applicatif, aucune télémétrie. Les données restent
-sur l'appareil, dans le stockage local du navigateur (par origine). Les seules
-requêtes externes sont les polices Google Fonts et les vidéos Coverr lorsque le
-fond d'écran correspondant est choisi. Les exports JSON/CSV sont générés
-localement.
+sur l'appareil, dans le stockage local du navigateur (par origine), y compris les
+profils et les sauvegardes locales. Les seules requêtes externes sont les polices
+Google Fonts, les vidéos Coverr lorsque le fond d'écran correspondant est choisi,
+et les API de calendrier lors d'un import ou d'une actualisation. Les exports
+JSON/CSV/iCal sont générés localement.
 
 Pour changer de machine ou de navigateur, utiliser **Réglages → Données →
-Exporter (JSON)** puis importer le fichier.
+Exporter (JSON)** puis importer le fichier. L'export JSON contient le profil
+actif ; répéter l'opération pour chaque profil si nécessaire.
 
 ## Développement
 
@@ -175,6 +234,14 @@ Tests internes : dans l'application, `Ctrl+Shift+T` exécute les tests de base
 La publication est automatique : chaque push sur `main` déclenche le workflow
 GitHub Actions qui déploie les fichiers web sur GitHub Pages. Aucun binaire
 n'est produit.
+
+## Feuille de route
+
+- **Interface multilingue (i18n)** : l'application reste entièrement en français
+  en 1.3.2. La traduction (allemand, italien, anglais) est prévue pour une version
+  ultérieure, avec sélection de la langue dans les réglages.
+- Synchronisation facultative entre appareils, sans compte obligatoire.
+- Nouvelles sources de calendriers scolaires et jours fériés hors Suisse / France.
 
 ## Crédits
 

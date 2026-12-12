@@ -1,7 +1,7 @@
 {
   "name": "Pointage — suivi du temps",
   "short_name": "Pointage",
-  "description": "Suivi du temps personnel : pointage, pauses, calendrier intelligent, vacances scolaires Suisse / France, statistiques et congés.",
+  "description": "Suivi du temps personnel : pointage, pauses, veilleuse plein écran, calendrier intelligent, jours fériés et vacances Suisse / France, statistiques, congés, profils et sauvegardes locales.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./pointage.html",
