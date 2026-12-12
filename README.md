@@ -3,7 +3,7 @@
 Suivi du temps personnel, en français, pensé pour fonctionner seul : horloge de
 pointage, pauses, calendrier, statistiques, congés et sauvegardes locales.
 
-**Version 1.2.0 — application web autonome, 100 % HTML/CSS/JavaScript. Aucun
+**Version 1.3.1 — application web autonome, 100 % HTML/CSS/JavaScript. Aucun
 exécutable, aucune installation.**
 
 - **Ouvrir l'application :** <https://code80123.github.io/comptabilite-des-heures/>
@@ -27,8 +27,12 @@ après les signatures, le projet est désormais **uniquement web** :
 
 - Pointage d'arrivée / départ, pauses et pause de midi automatique.
 - Journée en cours, semaine type et départ estimé.
-- Calendrier mensuel, édition d'un jour, types de journée (travail, congé,
-  maladie, férié, télétravail…) et lieux personnalisés.
+- Calendrier mensuel, édition d’un jour, sélection multiple, sélection de périodes
+  (Maj + clic), sélection complète du mois et application groupée des types de journée.
+- Import des vacances scolaires et jours fériés en Suisse (par canton) et en France
+  métropolitaine (zones A, B et C), avec conservation locale pour le mode hors ligne.
+- Distinction entre vacances scolaires, jours fériés et congés personnels : les
+  vacances scolaires importées ne consomment pas le solde de congés personnels.
 - Statistiques : heures travaillées, prévues, solde, séries, répartition,
   activités des 26 dernières semaines, top 5 des journées.
 - Vue globale : mois, année, congés posés et solde cumulé.
@@ -43,15 +47,44 @@ après les signatures, le projet est désormais **uniquement web** :
 - Fonctionne hors ligne (hors vidéos et polices web) ; données stockées
   localement dans le navigateur.
 
-## Nouveautés 1.2.0
+## Nouveautés 1.3.1
 
-- Distribution 100 % web : suppression de l'exécutable Windows et de son
-  installeur, fin des faux positifs antivirus.
-- Mise en ligne automatique sur GitHub Pages à chaque mise à jour.
-- Nouvelle page de téléchargement : fichier HTML unique ou pack ZIP complet.
-- Installation possible comme application (PWA) depuis Edge ou Chrome, sans
-  `.exe`.
-- Cache hors ligne mis à jour pour la version 1.2.0.
+- **Calendrier** : sélection multiple refaite (plus de clignotement), glisser pour
+  sélectionner, Ctrl+A (mois), Ctrl+Maj+A (année), Tout le mois / année / Lun→Ven /
+  Week-ends / Inverser, clic sur un nom de jour, barre d'actions flottante, bouton
+  Annuler, raccourcis S, PgUp/PgDn, T, Échap.
+- **Noël, tout en CSS** : guirlande de LED, boules suspendues, sapin lumineux, neige qui
+  se pose sur les cartes et au sol (balayable à la souris), barre en sucre d'orge,
+  compte à rebours. Réglages → Noël (automatique du 25 nov. au 6 janv.).
+- **Nouveau chargement** compact et animé, indicateur discret pour les fonds.
+- Plus d'animations (secondes, bouton Arriver, anneau d'objectif, cases du calendrier).
+- Corrections : double rendu à chaque changement de page, curseurs de réglages plus
+  fluides, fenêtre Nouveautés qui s'ouvre en haut, message « fond hors ligne » unique.
+
+## Nouveautés 1.3.0
+
+- Calendrier : sélection de plusieurs dates, sélection d'une période avec Maj + clic,
+  sélection par dates de début/fin ou mois entier, puis application groupée d'un type.
+- Import des vacances scolaires et jours fériés de Suisse par canton via
+  [OpenHolidays API](https://www.openholidaysapi.org/en/).
+- Import des vacances scolaires de France métropolitaine (zones A, B, C), à partir
+  du calendrier du ministère de l'Éducation nationale ; jours fériés à partir des
+  données Etalab / calendrier.api.gouv.fr, relayées par
+  [Le Jour Off](https://lejouroff.fr/api/).
+- Les événements importés restent disponibles hors ligne après importation.
+  Une connexion internet est nécessaire pour le premier import et les actualisations.
+- Les vacances scolaires et les jours fériés sont distincts des congés personnels.
+  Ils ne diminuent pas le solde des congés personnels.
+- Fenêtre « Nouveautés » à l'ouverture de la version 1.3.0, avec un bouton pour
+  la rouvrir depuis les réglages.
+- Conservation du style original, des thèmes, des fonds animés, des statistiques,
+  des exports et du fonctionnement hors ligne.
+
+**Sources et couverture :** OpenHolidays publie des données suisses par subdivision,
+mais la couverture des dates scolaires dépend des données disponibles pour chaque
+canton. Pour la France, les données importées concernent la France métropolitaine et
+les zones A, B et C. Vérifie toujours les périodes affichées avec l'autorité scolaire
+locale avant de t'y fier comme calendrier officiel personnalisé.
 
 ## Utilisation
 
